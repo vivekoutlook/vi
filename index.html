@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation - Niharika & Vivek</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-rose: #d81b60;
+            --light-rose: #fce4ec;
+            --deep-burgundy: #880e4f;
+            --gold: #d4af37;
+            --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+            --card: #ffffff;
+            --ink: #222222;
+            --ink-soft: #666666;
+            --hairline: rgba(0,0,0,0.08);
+            --blush: #d81b60;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Lock Screen Overlay */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #121212; color: white;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+        .box { 
+            background: #1e1e1e; 
+            padding: 40px; 
+            border-radius: 12px; 
+            text-align: center; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            max-width: 400px;
+            width: 90%;
+        }
+        .box h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .box input { 
+            padding: 12px 15px; 
+            margin: 10px 0; 
+            border: 1px solid #444; 
+            border-radius: 6px; 
+            width: 100%; 
+            background: #2a2a2a;
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .box input:focus {
+            border-color: var(--gold);
+        }
+        .box button { 
+            padding: 12px 20px; 
+            border: none; 
+            background: var(--gold); 
+            color: #121212; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            font-weight: 600;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        .box button:hover { 
+            background: #e6c547; 
+        }
+
+        /* Mobile Container Frame Simulation */
+        #secret-content {
+            display: none;
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            max-height: 880px;
+            background: var(--bg-gradient);
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 4px solid #333;
+        }
+
+        #main-invite::-webkit-scrollbar {
+            width: 6px;
+        }
+        #main-invite::-webkit-scrollbar-thumb {
+            background: rgba(216, 27, 96, 0.3);
+            border-radius: 10px;
+        }
+
+        /* Envelope Screen */
+        #envelope-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #6d0b3e, #880e4f);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: opacity 0.5s ease 0.6s;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #fce4ec;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .envelope-letter {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            right: 15px;
+            height: 190px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: 1;
+        }
+
+        .envelope-pocket-left {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-bottom: 120px solid #f8bbd0;
+            border-right: 160px solid transparent;
+            border-radius: 0 0 0 10px;
+            z-index: 3;
+        }
+
+        .envelope-pocket-right {
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 0; height: 0;
+            border-bottom: 120px solid #f48fb1;
+            border-left: 160px solid transparent;
+            border-radius: 0 0 10px 0;
+            z-index: 3;
+        }
+
+        .envelope-pocket-bottom {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 110px solid #fce4ec;
+            border-radius: 0 0 10px 10px;
+            z-index: 4;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #ad1457;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, #e91e63 0%, #880e4f 100%);
+            color: #ffd700;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            font-family: 'Cinzel', serif;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 2px solid #ffd700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 6;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+        }
+
+        .envelope-wrapper.open .envelope-letter {
+            transform: translateY(-110px);
+            z-index: 7;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Main Invitation Flow */
+        #main-invite {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            padding: 30px 20px;
+            text-align: center;
+            display: none;
+            overflow-y: auto;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .header-section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            padding: 35px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.08);
+        }
+
+        .header-section p.tagline {
+            font-family: 'Cinzel', serif;
+			justify-content: space-between;
+            font-size: auto;
+            color: #555;
+            letter-spacing: 1px;
+            margin-bottom: auto;
+			margin-left: 0;
+    		margin-right: auto;
+    		max-width: 90%; 
+        }
+
+        .couple-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 52px;
+            color: var(--deep-burgundy);
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+        .couple-names span {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            color: var(--primary-rose);
+            vertical-align: middle;
+        }
+
+        .sub-details {
+            font-size: 13px;
+            color: #666;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 25px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            text-align: left;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--deep-burgundy);
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--light-rose);
+            padding-bottom: 8px;
+        }
+
+        .scratch-card-box {
+            background: linear-gradient(135deg, var(--primary-rose), #ad1457);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(216, 27, 96, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #f0d5de;
+            font-size: 13px;
+        }
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        .timeline-item strong {
+            color: var(--deep-burgundy);
+            font-family: 'Cinzel', serif;
+        }
+
+        .map-container {
+            margin-top: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #f0d5de;
+            height: 250px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .footer-note {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+            color: var(--deep-burgundy);
+            text-align: center;
+            margin: 30px 0 10px 0;
+        }
+
+        .invite {
+            position: relative;
+            width: 100%;
+            background: #fff;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .kicker {
+            font-family: 'Jost', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            color: var(--ink-soft);
+            margin-bottom: 10px;
+        }
+
+        .date-heading {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 28px;
+            color: var(--ink);
+            margin: 8px 0;
+        }
+
+        .counter {
+            display: flex;
+            justify-content: center;
+            margin: 15px auto;
+        }
+
+        .unit {
+            flex: 1;
+            padding: 0 8px;
+        }
+
+        .unit + .unit {
+            border-left: 1px solid var(--hairline);
+        }
+
+        .value {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 26px;
+            color: var(--ink);
+        }
+
+        .label {
+            margin-top: 5px;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            color: var(--ink-soft);
+        }
+
+        .calendar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .cal-btn {
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 6px 12px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body webkit-user-select: none;>
+
+    <!-- Audio Element -->
+    <audio loop id="myAudio">
+        <source src="(Audio) WhatsApp Video 2026-09-05 at 7.59.46 PM.m4a" type="audio/mpeg">
+    </audio>
+    
+    <!-- Lock Screen -->
+    <div id="lock-screen">
+        <div class="box">
+            <h2>Private Invitation Only for Your Eyes</h2>
+            <input type="password" id="password-input" placeholder="Enter Password" />
+            <button onclick="checkPassword()">Unlock Invitation</button>
+            <p id="error-msg" style="color: #ff5252; font-size: 13px; margin-top: 12px; display: none;">Incorrect Password!</p>
+        </div>
+    </div>
+
+    <!-- Hidden Main Container -->
+    <div id="secret-content">
+        <!-- Envelope Screen -->
+        <div id="envelope-screen" onclick="openEnvelope()">
+            <div class="envelope-wrapper" id="env-wrapper">
+                <div class="envelope-flap"></div>
+                <div class="wax-seal">TAP</div>
+                <div class="envelope-pocket-left"></div>
+                <div class="envelope-pocket-right"></div>
+                <div class="envelope-pocket-bottom"></div>
+                <div class="envelope-letter">
+                    <h3 style="font-family: 'Cinzel', serif; color: var(--deep-burgundy); font-size: 16px; margin-bottom: 5px;">Niharika &amp; Vivek</h3>
+                    <p style="font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 1px;">Wedding Invitation</p>
+                    <p style="font-size: 11px; color: var(--primary-rose); margin-top: 15px; font-weight: 600;">Tap Envelope to Open Private Invitation✨</p>
+                </div>
+            </div>
+            <p style="margin-top: 30px; font-size: 11px; color: #fff; letter-spacing: 2px; text-transform: uppercase; font-weight: 500;">Tap envelope to open</p>
+        </div>
+
+        <!-- Main Flow -->
+        <div id="main-invite">
+            <div class="header-section">
+                <p class="tagline">OUR FAVORITE JOURNEY IS ABOUT TO BEGIN, AND IT WOULDN'T BE COMPLETE WITHOUT YOU! JOIN US AS WE EXCHANGE VOWS AND CELEBRATE THE START OF OUR NEW LIFE TOGETHER. YOUR LOVE, PRESENCE, AND BLESSINGS MEAN MORE TO US THAN WORDS CAN SAY.</p>
+                <p class="sub-details"></p>
+				<div class="couple-names">Niharika<br><span>&amp;</span><br>Vivek</div>
+            </div>
+
+            <!-- Save The Date & Countdown -->
+            <div class="card">
+                <h3>Save The Date</h3>
+                <div id="scratch-box" class="scratch-card-box" onclick="revealDate()">
+                    <span style="font-family: 'Cinzel', serif; font-weight: 600; letter-spacing: 1px;">✨ Tap to Reveal Date ✨</span>
+                </div>
+                <div id="revealed-date" style="display: none;">
+                    <div class="invite" id="invite">
+                        <p class="kicker">Together with joy, we invite you to celebrate</p>
+                        <h1 class="date-heading">11th December 2026</h1>
+                        <div class="counter" id="counter">
+                            <div class="unit"><div class="value" id="days">00</div><div class="label">days</div></div>
+                            <div class="unit"><div class="value" id="hours">00</div><div class="label">hours</div></div>
+                            <div class="unit"><div class="value" id="minutes">00</div><div class="label">minutes</div></div>
+                            <div class="unit"><div class="value" id="seconds">00</div><div class="label">seconds</div></div>
+                        </div>
+                        <p id="status" style="font-size: 14px; font-style: italic; color: var(--primary-rose);">until we say &ldquo;I do&rdquo;</p>
+                        <div class="calendar-row">
+                            <a class="cal-btn" id="google-cal-btn" href="#" target="_blank" rel="noopener">Google Calendar</a>
+                            <a class="cal-btn" id="apple-cal-btn" href="#" download="wedding.ics">Apple Calendar</a>
+                            <a class="cal-btn" id="outlook-cal-btn" href="#" target="_blank" rel="noopener">Outlook</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program Timeline -->
+            <div class="card">
+                <h3>Program Timeline</h3>
+                <div class="timeline-item"><strong>Tilak - </strong> <span> December 5, 2026</span></div>
+               <!-- <div class="timeline-item"><strong>Mehandi  - </strong> <span>December 10, 2026</span></div> -->
+              <!--  <div class="timeline-item"><strong>Carnival- </strong> <span>December 11, 2026</span></div> -->
+                <div class="timeline-item"><strong>Shaadi - </strong> <span>December 11, 2026</span></div>
+            </div>
+
+            <!-- Venue -->
+            <div class="card">
+                <h3>Venue Location</h3>
+                <p style="font-weight: 600; font-size: 10px; color: #333; text-align: center; margin-bottom: 8px;">
+                    Shri Arun Prasad The Wedding Bells<br>
+                    Baramuri, Bhuli Hirak Rd, near ASARFI HOSPITAL, Jharudih, Dhanbad, Jharkhand, 826007
+                </p>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.589746727961!2d86.41351499999999!3d23.8178372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f6a57ee46383bb%3A0xca54b37cf8dfdc77!2sThe%20Wedding%20Bells!5e1!3m2!1sen!2sin!4v1788728484967!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+
+            <!-- Dress Code -->
+            <div class="card" style="text-align: center;">
+                <h3>Dress Code</h3>
+                <p style="font-size: 13px; color: #555;">Wear Your favorite</p>
+            </div>
+
+            <!-- RSVP Form -->
+            <div class="card">
+                <h3>Send Your Blessings <br> </h3>
+				<a href="https://docs.google.com/forms/d/e/1FAIpQLScIdu1CI0RqHhMZsbbhi73siQ46Gz4-TFErYbg9ODW62HCAtA/viewform?usp=header" target="_blank" style="font-size: 10px;">Open Form Below in new Tab</a>
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfG4lQRR8CYM7yoMu6Lw4IL35z4OcYZ38kJP_japzN97FfN3Q/viewform?embedded=true" width="100%" height="480" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+                <div class="footer-note">Niharika &amp; Vivek</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic Script -->
+    <script>
+        function checkPassword() {
+            const userInput = document.getElementById("password-input").value;
+            const correctPassword = "N"; // Change your password here
+
+            if (userInput === correctPassword) {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("secret-content").style.display = "block";
+                
+// Play audio on unlock
+                const audio = document.getElementById('myAudio');
+                if (audio) {
+                    audio.play().catch(function(e) { console.log('Autoplay handled:', e); });
+                }
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        function openEnvelope() {
+            const wrapper = document.getElementById("env-wrapper");
+            const envelopeScreen = document.getElementById("envelope-screen");
+            const mainInvite = document.getElementById("main-invite");
+
+            wrapper.classList.add("open");
+
+            setTimeout(() => {
+                envelopeScreen.style.opacity = "0";
+                setTimeout(() => {
+                    envelopeScreen.style.display = "none";
+                    mainInvite.style.display = "block";
+                    mainInvite.style.opacity = "1";
+                }, 400);
+            }, 900);
+        }
+
+        function revealDate() {
+            document.getElementById("scratch-box").style.display = "none";
+            document.getElementById("revealed-date").style.display = "block";
+        }
+
+        // Countdown Timer Logic
+        const targetDate = new Date(2026, 11, 11, 19, 30, 0); // Dec 11, 2026, 7:30 PM
+
+        function renderCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById("status").textContent = "Today is the day! 💍";
+                return;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            document.getElementById("days").textContent = String(days).padStart(2, '0');
+            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+        }
+
+        function buildCalendarLinks() {
+            const title = encodeURIComponent("Niharika & Vivek's Wedding");
+            const details = encodeURIComponent("Join us in Dhanbad to celebrate the wedding ceremony!");
+            const location = encodeURIComponent("The Wedding Bells, Baramuri, Dhanbad");
+
+            const googleUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261211T140000Z/20261211T183000Z&details=${details}&location=${location}`;
+            const outlookUrl = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${title}&startdt=2026-12-11T19:30:00&body=${details}&location=${location}`;
+
+            document.getElementById('google-cal-btn').href = googleUrl;
+            document.getElementById('outlook-cal-btn').href = outlookUrl;
+        }
+
+        buildCalendarLinks();
+        renderCountdown();
+        setInterval(renderCountdown, 1000);
+    </script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6aa54ac41e12513447b80fde/1k2aqo4ln';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+</body>
+</html>
